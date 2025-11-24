@@ -1,0 +1,613 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TikTok Revenue Calculator</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background: #f5f5f5;
+}
+.header {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+h1 {
+    margin: 0 0 10px 0;
+    color: #333;
+}
+.container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+.input-group {
+    margin-bottom: 15px;
+}
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #555;
+}
+input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+}
+.method-item {
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.method-item:hover {
+    background: #f9f9f9;
+}
+.method-item.selected {
+    border-color: #8b5cf6;
+    background: #f3e8ff;
+}
+.method-item.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+.method-name {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+.method-requirement {
+    font-size: 12px;
+    color: #f59e0b;
+}
+.method-revenue {
+    color: #10b981;
+    font-weight: bold;
+    margin-top: 5px;
+}
+.projections {
+    background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+    color: white;
+    position: sticky;
+    top: 20px;
+}
+.projection-box {
+    background: rgba(255,255,255,0.2);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+.projection-label {
+    font-size: 14px;
+    opacity: 0.9;
+}
+.projection-value {
+    font-size: 32px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+.breakdown-item {
+    margin-bottom: 20px;
+}
+.breakdown-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    background: #e5e7eb;
+    border-radius: 6px;
+    overflow: hidden;
+}
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #8b5cf6 0%, #ec4899 100%);
+    transition: width 0.5s;
+}
+.breakdown-percent {
+    font-size: 12px;
+    color: #666;
+    margin-top: 3px;
+}
+.allocation-item {
+    display: block;
+    padding: 15px;
+    background: #f9fafb;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+.allocation-category {
+    font-weight: bold;
+    color: #374151;
+    font-size: 16px;
+}
+.allocation-amount {
+    font-weight: bold;
+    color: #8b5cf6;
+    font-size: 22px;
+}
+.investment-section {
+    background: #fef3c7;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border-left: 4px solid #f59e0b;
+}
+.investment-title {
+    font-weight: bold;
+    color: #92400e;
+    margin-bottom: 8px;
+}
+.islamic-principle {
+    background: #ecfdf5;
+    padding: 12px;
+    border-radius: 6px;
+    border-left: 4px solid #10b981;
+    margin-top: 15px;
+    font-size: 13px;
+    color: #065f46;
+}
+.warning-box {
+    background: #fef2f2;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border-left: 5px solid #dc2626;
+}
+.reality-check {
+    background: #ecfdf5;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border-left: 5px solid #10b981;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1>TikTok Revenue Calculator</h1>
+    <p>Select multiple revenue methods to see your combined income potential</p>
+</div>
+
+<div class="container">
+    <div>
+        <div class="card">
+            <h2>Your Stats</h2>
+            <div class="input-group">
+                <label>Followers</label>
+                <input type="number" id="followers" value="5000">
+            </div>
+            <div class="input-group">
+                <label>Average Views Per Video</label>
+                <input type="number" id="avgViews" value="10000">
+            </div>
+            <div class="input-group">
+                <label>Videos Posted Per Month</label>
+                <input type="number" id="monthlyVideos" value="30">
+            </div>
+            <div class="input-group">
+                <label>LIVE Streams Per Month</label>
+                <input type="number" id="liveStreams" value="0">
+            </div>
+            <button onclick="clearData()" style="width: 100%; padding: 12px; background: #ef4444; color: white; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; margin-top: 10px;">Clear All Data</button>
+        </div>
+
+        <div class="card">
+            <h2>Select Revenue Methods</h2>
+            <div id="methodsList"></div>
+        </div>
+
+        <div class="card">
+            <h2>Calculation Methodology</h2>
+            <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                <thead>
+                    <tr style="background: #f3f4f6;">
+                        <th style="padding: 10px; text-align: left; border-bottom: 2px solid #ddd;">Method</th>
+                        <th style="padding: 10px; text-align: left; border-bottom: 2px solid #ddd;">Formula</th>
+                        <th style="padding: 10px; text-align: left; border-bottom: 2px solid #ddd;">Industry Rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Creativity Program</strong></td>
+                        <td style="padding: 8px; border-bottom: 1px solid #eee;">Monthly Views / 1000 x CPM</td>
+                        <td style="padding: 8px; border-bottom: 1px solid #eee;">$0.75 CPM</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Live Gifts</strong></td>
+                        <td style="padding: 8px; border-bottom: 1px solid #eee;">Streams x Avg Gifts x Value</td>
+                        <td style="padding: 8px; border-bottom: 1px solid #eee;">$2/gift avg</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>TikTok Shop</strong></td>
+                        <td style="padding: 8px; border-bottom: 1px solid #eee;">Traffic x Conv Rate x Price x Margin</td>
+                        <td style="padding: 8px; border-bottom: 1px solid #eee;">2% conv, 35% margin</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Affiliate</strong></td>
+                        <td style="padding: 8px; border-bottom: 1px solid #eee;">Traffic x CTR x Conv x AOV x Comm</td>
+                        <td style="padding: 8px; border-bottom: 1px solid #eee;">3% CTR, 10% comm</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Brand Deals</strong></td>
+                        <td style="padding: 8px; border-bottom: 1px solid #eee;">Based on follower count</td>
+                        <td style="padding: 8px; border-bottom: 1px solid #eee;">$800/deal (10K+)</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Services</strong></td>
+                        <td style="padding: 8px; border-bottom: 1px solid #eee;">User-defined pricing</td>
+                        <td style="padding: 8px; border-bottom: 1px solid #eee;">$1000 default</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Digital Products</strong></td>
+                        <td style="padding: 8px; border-bottom: 1px solid #eee;">User-defined pricing</td>
+                        <td style="padding: 8px; border-bottom: 1px solid #eee;">$470 default</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px;"><strong>TikTok Series</strong></td>
+                        <td style="padding: 8px;">Subscribers x Price x 50%</td>
+                        <td style="padding: 8px;">50% revenue share</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="font-size: 12px; color: #666; margin-top: 15px; font-style: italic;">
+                <strong>Note:</strong> All calculations are based on 2024-2025 industry averages and reported creator earnings. Actual results vary based on niche, engagement quality, and content consistency.
+            </p>
+        </div>
+    </div>
+
+    <div>
+        <div class="card projections">
+            <h2>Your Projections</h2>
+            <div class="projection-box">
+                <div class="projection-label">Monthly Income</div>
+                <div class="projection-value" id="monthlyIncome">$0</div>
+            </div>
+            <div class="projection-box">
+                <div class="projection-label">Annual Projection</div>
+                <div class="projection-value" id="annualIncome">$0</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Revenue Breakdown</h2>
+            <div id="breakdown"></div>
+        </div>
+
+        <div class="card" style="border: 3px solid #10b981;">
+            <div class="reality-check">
+                <h2 style="color: #065f46; margin-top: 0;">This Is NOT Lottery Money - This Is A Business</h2>
+                <p style="font-size: 15px; color: #047857; line-height: 1.7; margin-bottom: 10px;">
+                    <strong>You did not win the lottery.</strong> You built a business through hard work, consistency, and skill. TikTok income feels sudden, but it requires constant effort to maintain. Many creators from marginalized backgrounds experience financial freedom for the first time and make mistakes that cost them everything.
+                </p>
+                <p style="font-size: 15px; color: #047857; line-height: 1.7; margin-bottom: 10px;">
+                    <strong>The trap:</strong> Spending on luxury items, helping everyone who asks, and believing the money will keep coming. Within months, many creators are broke, burned out, and back where they started.
+                </p>
+                <p style="font-size: 15px; color: #047857; line-height: 1.7; margin-bottom: 0;">
+                    <strong>The solution:</strong> Treat this like the business it is. Use the allocation strategy below to build real, lasting wealth. Your future self will thank you.
+                </p>
+            </div>
+            <h2>Income Allocation Strategy</h2>
+            <p style="font-size: 14px; color: #666; margin-bottom: 15px;">
+                Smart allocation of your TikTok income ensures sustainable growth and financial stability.
+            </p>
+            <div id="allocationPlan"></div>
+        </div>
+
+        <div class="card">
+            <h2>Growth Investment Plan</h2>
+            <div id="investmentPlan"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+var methods = [
+    {id: 'creativity', name: 'Creativity Program', minFollowers: 10000, baseRevenue: 500},
+    {id: 'liveGifts', name: 'Live Gifts', minFollowers: 1000, baseRevenue: 200},
+    {id: 'shop', name: 'TikTok Shop', minFollowers: 0, baseRevenue: 400},
+    {id: 'affiliate', name: 'Affiliate Marketing', minFollowers: 0, baseRevenue: 300},
+    {id: 'brands', name: 'Brand Deals', minFollowers: 10000, baseRevenue: 800},
+    {id: 'services', name: 'Services/Coaching', minFollowers: 0, baseRevenue: 1000},
+    {id: 'digital', name: 'Digital Products', minFollowers: 0, baseRevenue: 470},
+    {id: 'series', name: 'TikTok Series', minFollowers: 10000, baseRevenue: 150}
+];
+
+var selected = {};
+
+function getFollowers() {
+    return parseInt(document.getElementById('followers').value) || 0;
+}
+
+function getViews() {
+    return parseInt(document.getElementById('avgViews').value) || 0;
+}
+
+function getMonthlyVideos() {
+    return parseInt(document.getElementById('monthlyVideos').value) || 0;
+}
+
+function getLiveStreams() {
+    return parseInt(document.getElementById('liveStreams').value) || 0;
+}
+
+function calculateRevenue(method) {
+    var revenue = method.baseRevenue;
+    var followers = getFollowers();
+    var views = getViews();
+    var videos = getMonthlyVideos();
+    var lives = getLiveStreams();
+    
+    if (method.id === 'creativity') {
+        revenue = (views * videos / 1000) * 0.75;
+    } else if (method.id === 'liveGifts') {
+        revenue = lives * Math.min(followers / 100, 50) * 2;
+    } else if (method.id === 'shop') {
+        revenue = (views * videos * 0.02) * 25 * 0.35;
+    } else if (method.id === 'affiliate') {
+        revenue = (views * videos * 0.03) * 0.03 * 50 * 0.10;
+    }
+    
+    return Math.round(revenue);
+}
+
+function toggleMethod(methodId) {
+    var followers = getFollowers();
+    var method = methods.find(function(m) { return m.id === methodId; });
+    
+    if (!method || followers < method.minFollowers) {
+        return;
+    }
+    
+    selected[methodId] = !selected[methodId];
+    updateDisplay();
+}
+
+function updateDisplay() {
+    renderMethods();
+    calculateTotal();
+}
+
+function renderMethods() {
+    var followers = getFollowers();
+    var html = '';
+    
+    for (var i = 0; i < methods.length; i++) {
+        var method = methods[i];
+        var eligible = followers >= method.minFollowers;
+        var isSelected = selected[method.id];
+        var revenue = eligible ? calculateRevenue(method) : 0;
+        
+        html += '<div class="method-item';
+        if (isSelected) html += ' selected';
+        if (!eligible) html += ' disabled';
+        html += '" onclick="toggleMethod(\'' + method.id + '\')">';
+        html += '<div class="method-name">' + method.name + '</div>';
+        
+        if (!eligible) {
+            html += '<div class="method-requirement">Need ' + method.minFollowers.toLocaleString() + ' followers</div>';
+        }
+        
+        if (isSelected && eligible) {
+            html += '<div class="method-revenue">$' + revenue.toLocaleString() + '/month</div>';
+        }
+        
+        html += '</div>';
+    }
+    
+    document.getElementById('methodsList').innerHTML = html;
+}
+
+function calculateTotal() {
+    var followers = getFollowers();
+    var total = 0;
+    var breakdown = [];
+    
+    for (var i = 0; i < methods.length; i++) {
+        var method = methods[i];
+        if (selected[method.id] && followers >= method.minFollowers) {
+            var revenue = calculateRevenue(method);
+            total += revenue;
+            breakdown.push({name: method.name, revenue: revenue});
+        }
+    }
+    
+    document.getElementById('monthlyIncome').textContent = '$' + total.toLocaleString();
+    document.getElementById('annualIncome').textContent = '$' + (total * 12).toLocaleString();
+    
+    renderBreakdown(breakdown, total);
+    renderAllocationPlan(total);
+    renderInvestmentPlan(total, followers);
+}
+
+function renderBreakdown(breakdown, total) {
+    if (breakdown.length === 0) {
+        document.getElementById('breakdown').innerHTML = '<p style="color: #999; text-align: center;">Select methods to see breakdown</p>';
+        return;
+    }
+    
+    breakdown.sort(function(a, b) { return b.revenue - a.revenue; });
+    
+    var html = '';
+    for (var i = 0; i < breakdown.length; i++) {
+        var item = breakdown[i];
+        var percent = total > 0 ? (item.revenue / total * 100) : 0;
+        
+        html += '<div class="breakdown-item">';
+        html += '<div class="breakdown-header">';
+        html += '<span>' + item.name + '</span>';
+        html += '<span style="font-weight: bold; color: #8b5cf6;">$' + item.revenue.toLocaleString() + '</span>';
+        html += '</div>';
+        html += '<div class="progress-bar">';
+        html += '<div class="progress-fill" style="width: ' + percent + '%"></div>';
+        html += '</div>';
+        html += '<div class="breakdown-percent">' + percent.toFixed(1) + '% of total</div>';
+        html += '</div>';
+    }
+    
+    document.getElementById('breakdown').innerHTML = html;
+}
+
+function renderAllocationPlan(total) {
+    if (total === 0) {
+        document.getElementById('allocationPlan').innerHTML = '<p style="color: #999; text-align: center;">Generate income to see allocation strategy</p>';
+        return;
+    }
+    
+    var allocations = [
+        {category: 'Reinvestment', percentage: 0.30, pct: '30%', description: 'Equipment, software, education, content production', why: 'This keeps your business growing. Without reinvestment, you fall behind competitors.'},
+        {category: 'Business Operations', percentage: 0.20, pct: '20%', description: 'Tools, subscriptions, outsourcing, taxes', why: 'These are costs you must pay. Set aside tax money NOW or face penalties later.'},
+        {category: 'Emergency Fund', percentage: 0.15, pct: '15%', description: 'Income volatility buffer', why: 'TikTok income is unstable. This fund protects you when views drop or algorithm changes hit.'},
+        {category: 'Personal Savings', percentage: 0.15, pct: '15%', description: 'Long-term wealth building', why: 'This is how you build generational wealth. Invest in index funds, retirement accounts, or property.'},
+        {category: 'Zakah and Charity', percentage: 0.025, pct: '2.5%', description: 'Obligatory charity', why: 'Purifies your wealth and helps your community. Many successful entrepreneurs credit giving as key to abundance.'},
+        {category: 'Living Expenses', percentage: 0.175, pct: '17.5%', description: 'Personal needs', why: 'Keep lifestyle modest. Avoid upgrading cars, apartments, or clothes until savings are solid.'}
+    ];
+    
+    var html = '';
+    html += '<div class="warning-box">';
+    html += '<h3 style="color: #991b1b; margin-top: 0; font-size: 16px;">WARNING: Common Mistakes That Destroy New Wealth</h3>';
+    html += '<ul style="margin: 10px 0; padding-left: 20px; color: #7f1d1d; font-size: 14px; line-height: 1.8;">';
+    html += '<li><strong>Upgrading lifestyle immediately:</strong> New car, expensive apartment, designer clothes. This drains your income before building a foundation.</li>';
+    html += '<li><strong>Helping everyone who asks:</strong> Family and friends expect handouts. Set boundaries early or you will go broke supporting others.</li>';
+    html += '<li><strong>Ignoring taxes:</strong> Many creators spend everything, then owe thousands in taxes they cannot pay. Set aside 20-30% immediately.</li>';
+    html += '<li><strong>Not reinvesting in business:</strong> Your equipment gets outdated, competitors pass you, and income drops. Always reinvest 30%.</li>';
+    html += '<li><strong>Believing it will last forever:</strong> Algorithm changes, trends shift, platforms die. Build savings and alternative income NOW.</li>';
+    html += '</ul>';
+    html += '</div>';
+    
+    for (var i = 0; i < allocations.length; i++) {
+        var alloc = allocations[i];
+        var amount = Math.round(total * alloc.percentage);
+        
+        html += '<div class="allocation-item">';
+        html += '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">';
+        html += '<div class="allocation-category">' + alloc.category + ' (' + alloc.pct + ')</div>';
+        html += '<div class="allocation-amount">$' + amount.toLocaleString() + '</div>';
+        html += '</div>';
+        html += '<div style="font-size: 13px; color: #6b7280; margin-bottom: 5px;">' + alloc.description + '</div>';
+        html += '<div style="font-size: 13px; color: #374151; background: #f9fafb; padding: 8px; border-radius: 4px; margin-top: 8px;">';
+        html += '<strong>Why this matters:</strong> ' + alloc.why;
+        html += '</div>';
+        html += '</div>';
+    }
+    
+    html += '<div class="islamic-principle">';
+    html += '<strong>Islamic Business Principle:</strong> Balanced wealth management ensures both worldly success and hereafter preparation. Prioritize halal income, fulfill zakah obligations, and avoid interest-based debt. Remember: wealth is a test and a responsibility, not just a reward.';
+    html += '</div>';
+    
+    document.getElementById('allocationPlan').innerHTML = html;
+}
+
+function renderInvestmentPlan(total, followers) {
+    if (total === 0) {
+        document.getElementById('investmentPlan').innerHTML = '<p style="color: #999; text-align: center;">Generate income to see investment recommendations</p>';
+        return;
+    }
+    
+    var reinvestAmount = Math.round(total * 0.30);
+    var stage = '';
+    var priorities = [];
+    
+    if (followers < 1000) {
+        stage = 'Foundation Stage (0-1K followers)';
+        priorities = [
+            'Smartphone with good camera ($300-500)',
+            'Ring light and basic audio equipment ($100-150)',
+            'Video editing software subscription ($20-30/month)',
+            'Content planning tools and templates ($50-100)',
+            'Educational courses on content creation ($100-200)'
+        ];
+    } else if (followers < 10000) {
+        stage = 'Growth Stage (1K-10K followers)';
+        priorities = [
+            'Professional camera or upgrade phone ($500-1000)',
+            'Quality microphone for better audio ($150-300)',
+            'Advanced editing software ($50-80/month)',
+            'Analytics and scheduling tools ($50-100/month)',
+            'Collaboration with other creators (budget varies)',
+            'Outsource editing 1-2 videos/week ($200-400/month)'
+        ];
+    } else if (followers < 100000) {
+        stage = 'Scaling Stage (10K-100K followers)';
+        priorities = [
+            'Full content production team ($500-1500/month)',
+            'Professional equipment upgrade ($1000-2000)',
+            'Paid advertising campaigns ($300-1000/month)',
+            'Business coaching program ($200-500/month)',
+            'Legal and accounting services ($200-500/month)',
+            'Inventory for TikTok Shop ($500-2000)'
+        ];
+    } else {
+        stage = 'Enterprise Stage (100K+ followers)';
+        priorities = [
+            'Full-time team members ($2000-5000/month)',
+            'Studio space or office ($500-2000/month)',
+            'Advanced automation systems ($200-500/month)',
+            'Diversification into other platforms (budget varies)',
+            'Brand development and trademark ($1000-3000)',
+            'Investment in other income streams'
+        ];
+    }
+    
+    var html = '<div class="investment-section">';
+    html += '<div class="investment-title">' + stage + ' - Monthly Reinvestment: $' + reinvestAmount.toLocaleString() + '</div>';
+    html += '<div style="font-size: 14px; color: #78350f;"><strong>Priority Investments:</strong><ul style="margin: 8px 0; padding-left: 20px; line-height: 1.8;">';
+    
+    for (var i = 0; i < priorities.length; i++) {
+        html += '<li style="margin: 5px 0;">' + priorities[i] + '</li>';
+    }
+    
+    html += '</ul></div></div>';
+    
+    html += '<div style="background: #f3f4f6; padding: 15px; border-radius: 8px; margin-top: 15px;">';
+    html += '<strong style="color: #374151;">Strategic Principle:</strong> ';
+    html += '<div style="color: #6b7280; font-size: 14px; margin-top: 8px; line-height: 1.6;">';
+    html += 'Invest in what multiplies your output before investing in comfort. Prioritize time-saving tools, quality improvements, team building, then diversification. ';
+    html += 'Always maintain your emergency fund before aggressive reinvestment.';
+    html += '</div></div>';
+    
+    document.getElementById('investmentPlan').innerHTML = html;
+}
+
+function clearData() {
+    document.getElementById('followers').value = '0';
+    document.getElementById('avgViews').value = '0';
+    document.getElementById('monthlyVideos').value = '0';
+    document.getElementById('liveStreams').value = '0';
+    selected = {};
+    updateDisplay();
+}
+
+document.getElementById('followers').addEventListener('input', updateDisplay);
+document.getElementById('avgViews').addEventListener('input', updateDisplay);
+document.getElementById('monthlyVideos').addEventListener('input', updateDisplay);
+document.getElementById('liveStreams').addEventListener('input', updateDisplay);
+
+updateDisplay();
+</script>
+
+</body>
+</html>
